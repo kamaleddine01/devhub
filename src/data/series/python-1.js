@@ -1,0 +1,101 @@
+// Séries du formateur — Python : bases, boucles, chaînes de caractères.
+import { drive } from './util.js';
+
+const T = (title, text, solution) => (solution ? { title, text, solution } : { title, text });
+const py = (code, explain) => ({ lang: 'python', code, explain });
+
+export const bases = {
+  category: 'exercices', type: 'serie', chapter: 'ch1', level: 'debutant', minutes: 240,
+  title: 'Exercices en Python — print, input, conditions et boucles (40 exercices)',
+  description: 'Quatre parties : les paramètres de print, la saisie avec input, les structures conditionnelles puis les boucles.',
+  note: 'Corrections proposées par DEVHUB pour les exercices sur print et pour l’inversion d’un mot.',
+  file: drive('10Bmcz8aDg588yh0oH3ljfSx-nDylFFTg', 'PDF'),
+  items: [
+    T('print — Bonjour, monde !', 'Affichez « Bonjour, monde ! ».'),
+    T('print — de 1 à 5 avec des virgules', 'Affichez les nombres de 1 à 5 sur la même ligne, séparés par des virgules.', py('print(1, 2, 3, 4, 5, sep=", ")', 'Le paramètre sep remplace l’espace inséré par défaut entre les valeurs.')),
+    T('print — trois mots sans espace dans les chaînes', 'Affichez « Python », « est » et « génial » sur la même ligne avec un espace entre chaque mot, sans mettre d’espace dans les chaînes elles-mêmes.', py('print("Python", "est", "génial")', 'print sépare déjà ses arguments par un espace (sep=" " par défaut).')),
+    T('print — deux lignes sans retour à la ligne', 'Affichez « Ligne 1 » et « Ligne 2 » sans retour à la ligne entre les deux.', py('print("Ligne 1", end="")\nprint("Ligne 2")', 'end remplace le "\\n" ajouté par défaut à la fin de chaque print.')),
+    T('print — une addition', 'Affichez le résultat de l’addition de 15 et 27.'),
+    T('print — message et résultat', 'Affichez « Le résultat est : » suivi du résultat de 8 × 9.'),
+    T('print — mots séparés par des tirets', 'Affichez « un », « deux », « trois » séparés par des tirets.'),
+    T('print — triangle d’astérisques', 'Affichez un triangle de 5 lignes d’astérisques.'),
+    T('print — phrase avec variables', 'Avec une variable nom et une variable age, affichez « Je m’appelle [nom] et j’ai [age] ans. ».', py('nom = "Kamal"\nage = 19\nprint(f"Je m\'appelle {nom} et j\'ai {age} ans.")', 'Une f-string insère directement les variables dans le texte.')),
+    T('print — répéter un mot', 'Affichez le mot « Répétition » 3 fois sur la même ligne, sans espace.', py('print("Répétition" * 3)', 'Multiplier une chaîne par un entier la répète.')),
+    T('input — saluer l’utilisateur', 'Demandez son nom à l’utilisateur et saluez-le avec « Bonjour, [nom] ! ».'),
+    T('input — calcul de l’âge', 'Demandez l’année de naissance et calculez l’âge.'),
+    T('input — somme de deux nombres', 'Demandez deux nombres et affichez leur somme.'),
+    T('input — mot à l’envers', 'Demandez un mot et affichez-le à l’envers.', py('mot = input("Mot : ")\nprint(mot[::-1])', 'Le découpage [::-1] parcourt la chaîne avec un pas de −1.')),
+    T('input — Celsius vers Fahrenheit', 'Demandez une température en degrés Celsius et convertissez-la en Fahrenheit (F = C × 9/5 + 32).'),
+    T('Conditions — positif ou négatif', 'Demandez un nombre et affichez s’il est positif ou négatif.'),
+    T('Conditions — pair ou impair', 'Demandez un nombre et affichez s’il est pair ou impair.'),
+    T('Conditions — majeur ou mineur', 'Demandez l’âge et affichez si l’utilisateur est majeur ou mineur.'),
+    T('Conditions — voyelle ou consonne', 'Demandez une lettre et affichez si c’est une voyelle ou une consonne.'),
+    T('Conditions — le plus grand', 'Demandez deux nombres et affichez le plus grand.'),
+    T('Conditions — jour de la semaine', 'Demandez un nombre entre 1 et 7 et affichez le jour correspondant.'),
+    T('Conditions — mention', 'Demandez une note et affichez la mention (Insuffisant, Passable, Bien, Très bien).'),
+    T('Conditions — identifiants', 'Demandez un nom d’utilisateur et un mot de passe et vérifiez s’ils sont corrects.'),
+    T('Conditions — divisible par 3 et 5', 'Demandez un nombre et vérifiez s’il est divisible par 3 et par 5.'),
+    T('Conditions — feu de circulation', 'Demandez une couleur et affichez l’action à effectuer.'),
+    T('Conditions — voter et conduire', 'Demandez l’âge d’une personne et affichez si elle peut voter et si elle peut conduire.'),
+    T('Conditions — triangle possible ?', 'Demandez trois longueurs et déterminez si elles peuvent former un triangle.'),
+    T('Conditions — année bissextile', 'Demandez une année et déterminez si elle est bissextile.'),
+    T('Conditions — IMC', 'Demandez le poids et la taille, calculez l’IMC et affichez la catégorie correspondante.'),
+    T('Conditions — grade', 'Demandez un score et affichez le grade (A, B, C, D, F).'),
+    T('Boucles — de 1 à 10', 'Affichez les nombres de 1 à 10.'),
+    T('Boucles — 10 premiers pairs', 'Affichez les 10 premiers nombres pairs.'),
+    T('Boucles — somme de 1 à 100', 'Calculez la somme des nombres de 1 à 100.'),
+    T('Boucles — table de multiplication', 'Demandez un nombre et affichez sa table de multiplication.'),
+    T('Boucles — liste de fruits', 'Affichez les éléments d’une liste de fruits.'),
+    T('Boucles — compter les voyelles', 'Comptez le nombre de voyelles dans un mot donné.'),
+    T('Boucles — nombre secret', 'Demandez à l’utilisateur de deviner un nombre secret jusqu’à ce qu’il le trouve.'),
+    T('Boucles — de 10 à 1', 'Affichez les nombres de 10 à 1 dans l’ordre décroissant.'),
+    T('Boucles — 5 premières lettres', 'Avec une boucle, affichez les 5 premières lettres de l’alphabet.'),
+    T('Boucles — factorielle', 'Calculez la factorielle d’un nombre donné.'),
+  ],
+};
+
+export const boucles = {
+  category: 'exercices', type: 'serie', chapter: 'ch2', level: 'intermediaire', minutes: 200,
+  title: 'Exercices sur les boucles et conditions en Python (10 exercices)',
+  description: 'Multiplication par additions, division euclidienne, PGCD, chiffres d’un nombre, break et continue. Chaque exercice donne le résultat attendu.',
+  note: 'Corrections proposées par DEVHUB pour les exercices 1, 2, 8 et 10, vérifiées avec les exemples de l’énoncé.',
+  file: drive('1HTQzq5lNzfI5v0GiJ0ykeOycO2HO-NN4', 'Word'),
+  items: [
+    T('Multiplier sans multiplication', 'Demandez deux entiers relatifs et calculez leur produit uniquement par additions successives, en gérant les valeurs positives, négatives et nulles. L’opérateur * est interdit.\nExemple — entrées : -6 ; -4\n```text\nProduit : 24\n```', py('a = int(input())\nb = int(input())\nproduit = 0\nfor _ in range(abs(b)):\n    produit += a\nif b < 0:\n    produit = -produit\nprint("Produit :", produit)', 'On ajoute a autant de fois que |b|, puis on corrige le signe si b est négatif. Avec -6 et -4 : -24, puis 24.')),
+    T('Division euclidienne par soustractions', 'Demandez A ≥ 0 et B > 0, puis trouvez le quotient et le reste en retirant B successivement. Les opérateurs // et % sont interdits.\nExemple — entrées : 17 ; 5\n```text\nQuotient : 3\nReste : 2\n```', py('a = int(input())\nb = int(input())\nquotient = 0\nreste = a\nwhile reste >= b:\n    reste -= b\n    quotient += 1\nprint("Quotient :", quotient)\nprint("Reste :", reste)', 'On vérifie bien A = B × quotient + reste avec 0 ≤ reste < B : 17 = 5 × 3 + 2.')),
+    T('PGCD par soustractions', 'Demandez deux entiers strictement positifs et calculez leur PGCD en remplaçant le plus grand par la différence des deux, jusqu’à obtenir deux valeurs égales. L’opérateur % est interdit.\nExemple — entrées : 84 ; 30\n```text\nPGCD : 6\n```'),
+    T('Sommes des chiffres selon leur rang', 'Demandez un entier strictement positif. En comptant les rangs depuis les unités (rang 1), calculez la somme des chiffres de rang impair et celle des chiffres de rang pair, puis la différence « impairs − pairs ».\nExemple — entrée : 58342\n```text\nDifférence : -2\nSommes : 10 12\n```'),
+    T('Chiffres strictement croissants', 'Vérifiez que chaque chiffre d’un entier positif est strictement plus grand que celui situé à sa gauche, sans convertir l’entrée en texte. Un nombre à un seul chiffre est accepté.\nExemple — entrée : 1479\n```text\nChiffres croissants : True\n```'),
+    T('Réduire un nombre à un seul chiffre', 'Remplacez N par la somme de ses chiffres jusqu’à obtenir un seul chiffre. Affichez ce chiffre et le nombre de remplacements.\nExemple — entrée : 9875\n```text\nChiffre final : 2\nRemplacements : 3\n```'),
+    T('Le nombre mystère (break)', 'Au maximum cinq propositions pour trouver 42. Arrêtez dès que la proposition est correcte. Après la première erreur, affichez sa distance à 42 ; pour les erreurs suivantes, indiquez si la proposition est plus proche, plus loin ou à la même distance que la précédente. Affichez le résultat, le nombre d’essais et le nombre d’essais incorrects.\nExemple — entrées : 10 ; 30 ; 42\n```text\nEssai 1 : distance 32\nEssai 2 : plus proche\nGagné en 3 essais\nEssais incorrects : 2\n```'),
+    T('Trois défauts consécutifs (break)', 'Lisez au maximum 20 contrôles (1 = conforme, 0 = défectueux) et arrêtez dès trois défauts consécutifs. Affichez le nombre de contrôles lus et le nombre total de défauts.\nExemple — entrées : 0 ; 1 ; 0 ; 0 ; 0\n```text\nContrôles : 5\nDéfauts : 4\n```', py('total = 0\nconsecutifs = 0\nlus = 0\nfor _ in range(20):\n    controle = int(input())\n    lus += 1\n    if controle == 0:\n        total += 1\n        consecutifs += 1\n    else:\n        consecutifs = 0\n    if consecutifs == 3:\n        break\nprint("Contrôles :", lus)\nprint("Défauts :", total)', 'Deux compteurs distincts : consecutifs revient à 0 à chaque contrôle conforme, total ne fait qu’augmenter.')),
+    T('Produit des valeurs positives (continue)', 'Demandez N > 0 puis lisez N entiers. Ignorez les valeurs nulles et négatives, calculez le produit des valeurs strictement positives et comptez-les. Si aucune n’est retenue, affichez « Aucun produit défini ».\nExemple — entrées : 5 ; 2 ; -1 ; 3 ; 0 ; 4\n```text\nProduit : 24\nValeurs retenues : 3\n```'),
+    T('Atteindre un score (break et continue)', 'Codes de coup : 1 → +4 points, 2 → +7, 3 → +10. Les codes invalides sont ignorés, le code 0 abandonne. Arrêtez dès que le score atteint au moins 25, puis affichez le score et le nombre de coups valides.\nExemple — entrées : 1 ; 8 ; 3 ; 2 ; 1\n```text\nScore : 25\nCoups valides : 4\n```', py('score = 0\ncoups = 0\nwhile score < 25:\n    code = int(input())\n    if code == 0:\n        break\n    if code == 1:\n        points = 4\n    elif code == 2:\n        points = 7\n    elif code == 3:\n        points = 10\n    else:\n        continue\n    score += points\n    coups += 1\nprint("Score :", score)\nprint("Coups valides :", coups)', 'continue passe directement au tour suivant sans compter le coup ; break quitte la boucle. Avec l’exemple : 4, (8 ignoré), 14, 21, 25.')),
+  ],
+};
+
+// exo_chaine.py contient déjà les solutions : chaque exercice est repris avec sa solution d'origine.
+const C = (title, text, code) => ({ title, text, solution: { lang: 'python', code } });
+export const chaines = {
+  category: 'exercices', type: 'serie', chapter: 'ch3', level: 'debutant', minutes: 90,
+  title: 'Chaînes de caractères — 15 exercices corrigés',
+  description: 'Casse, voyelles, e-mails, palindromes, initiales, acronymes… avec les solutions du fichier Python d’origine.',
+  file: drive('1X9so_S1aPKlrSOXViIg-IXi7hZng7AiJ', 'Python'),
+  items: [
+    C('Modification de la casse', 'Transformez « ALICE » (avec des espaces autour) en « Alice ».', 'nom = " ALICE "\nnom = nom.strip().capitalize()\nprint(nom)  # Alice'),
+    C('Comptage de voyelles', 'Comptez les voyelles de « Bonjour ».', 'texte = "Bonjour"\nvoyelles = "aeiouy"\ncompteur = 0\nfor lettre in texte.lower():\n    if lettre in voyelles:\n        compteur += 1\nprint(compteur)  # 3'),
+    C('Validation d’e-mail simple', 'Vérifiez qu’une adresse contient « @ » et qu’un point suit l’arobase.', 'email = "alice@example.com"\nest_valide = False\nif "@" in email:\n    apres_arobase = email.split("@", 1)[1]\n    est_valide = "." in apres_arobase\nprint(est_valide)  # True'),
+    C('Inversion de mots', 'Inversez l’ordre des mots de « Bonjour le monde ».', 'phrase = "Bonjour le monde"\nphrase_inversee = " ".join(phrase.split()[::-1])\nprint(phrase_inversee)  # monde le Bonjour'),
+    C('Palindrome', 'Vérifiez si « radar » est un palindrome.', 'texte = "radar"\nest_palindrome = texte == texte[::-1]\nprint(est_palindrome)  # True'),
+    C('Censure d’un mot', 'Remplacez « vilain » par autant d’étoiles que de lettres.', 'texte = "Ce chat est vilain"\nmot_interdit = "vilain"\ntexte_censure = texte.replace(mot_interdit, "*" * len(mot_interdit))\nprint(texte_censure)  # Ce chat est ******'),
+    C('Extraction d’initiales', 'Obtenez « JPD » à partir de « Jean Pierre Dupont ».', 'nom_complet = "Jean Pierre Dupont"\ninitiales = ""\nfor mot in nom_complet.split():\n    initiales += mot[0].upper()\nprint(initiales)  # JPD'),
+    C('Numéro de téléphone', 'Formatez « 0612345678 » en « 06 12 34 56 78 ».', 'numero = "0612345678"\nnumero_formate = " ".join(numero[i:i + 2] for i in range(0, len(numero), 2))\nprint(numero_formate)  # 06 12 34 56 78'),
+    C('Compter le mot « le »', 'Comptez les occurrences du mot « le » (sans tenir compte des majuscules ni de la ponctuation).', 'texte = "Le chat et le chien. Le chat dort."\nmot_cherche = "le"\nnombre_occurrences = 0\nfor mot in texte.lower().split():\n    if mot.strip(".,;:!?") == mot_cherche:\n        nombre_occurrences += 1\nprint(nombre_occurrences)  # 3'),
+    C('Espaces multiples', 'Remplacez les espaces multiples par un seul espace.', 'texte = "Bonjour    le     monde"\ntexte_nettoye = " ".join(texte.split())\nprint(texte_nettoye)  # Bonjour le monde'),
+    C('Uniquement des chiffres ?', 'Vérifiez qu’un texte ne contient que des chiffres.', 'texte = "12345"\nque_des_chiffres = texte.isdigit()\nprint(que_des_chiffres)  # True'),
+    C('Domaine d’un e-mail', 'Extrayez le domaine de « alice@example.com ».', 'email = "alice@example.com"\ndomaine = email.split("@")[1]\nprint(domaine)  # example.com'),
+    C('Acronyme', 'Créez l’acronyme de « Société Nationale des Chemins de Fer » en ne gardant que les mots qui commencent par une majuscule.', 'phrase = "Société Nationale des Chemins de Fer"\nacronyme = ""\nfor mot in phrase.split():\n    if mot[0].isupper():\n        acronyme += mot[0]\nprint(acronyme)  # SNCF'),
+    C('Commence par un mot', 'Vérifiez si un texte commence par « Bonjour ».', 'texte = "Bonjour tout le monde"\nmot_debut = "Bonjour"\ncommence_par = texte.startswith(mot_debut)\nprint(commence_par)  # True'),
+    C('Centrer un texte', 'Centrez « TITRE » sur 20 caractères, complétés par des tirets.', 'texte = "TITRE"\ntexte_centre = texte.center(20, "-")\nprint(texte_centre)  # -------TITRE--------'),
+  ],
+};
